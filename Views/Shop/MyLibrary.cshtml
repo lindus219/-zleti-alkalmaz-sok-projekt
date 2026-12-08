@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Uzleti_alkalmazas_projekt.Models.OrderItem>
+
+@{
+    ViewData["Title"] = "Saját könyvtáram";
+}
+
+<h2>Saját könyvtáram (Megvásárolt e-könyvek)</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Még nem vásároltál egyetlen e-könyvet sem.</p>
+    <a asp-controller="Ebooks" asp-action="Index" class="btn btn-primary">Könyvek böngészése</a>
+}
+else
+{
+    <div class="row mt-3">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Ebook?.Title</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@item.Ebook?.Author</h6>
+                        <p class="card-text">@item.Ebook?.Description</p>
+                        <span class="badge bg-secondary">@item.Ebook?.Category?.Name</span>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Vásárolva: @item.Order?.OrderDate.ToString("yyyy.MM.dd.")</small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

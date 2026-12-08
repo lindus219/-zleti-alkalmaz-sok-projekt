@@ -1,0 +1,21 @@
+﻿@model Uzleti_alkalmazas_projekt.Models.Category
+
+@{
+    ViewData["Title"] = "Kategória törlése";
+}
+
+<h2>🗑️ Kategória törlése</h2>
+<p class="text-danger">Biztosan törölni szeretnéd ezt a kategóriát?</p>
+<hr />
+
+<div class="card shadow-sm border-0 col-md-5">
+    <div class="card-body">
+        <p class="fs-5 mb-4"><strong>Kategória neve:</strong> @Model.Name</p>
+
+        <form asp-action="Delete" class="d-flex gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">🗑️ Törlés</button>
+            <a asp-action="Index" class="btn btn-secondary">⬅️ Vissza a listához</a>
+        </form>
+    </div>
+</div>

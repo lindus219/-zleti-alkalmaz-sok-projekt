@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Uzleti_alkalmazas_projekt.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategóriák kezelése";
+}
+
+<h1>⚙️ Kategóriák kezelése</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">➕ Új kategória felvétele</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Kategória neve</th>
+            <th class="text-end">Műveletek</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.Name</strong></td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">✏️ Szerkesztés</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">🗑️ Törlés</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

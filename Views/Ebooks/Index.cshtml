@@ -1,0 +1,61 @@
+@model IEnumerable<Uzleti_alkalmazas_projekt.Models.Ebook>
+
+@{
+    ViewData["Title"] = "E-könyv kínálat";
+}
+
+<h1>E-könyv kínálat</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">+ Új e-könyv felvétele</a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cím</th>
+            <th>Szerzõ</th>
+            <th>Kategória</th>
+            <th>Oldalszám</th>
+            <th>Ár</th>
+            <th>Mûveletek</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.Title</strong></td>
+                <td>@item.Author</td>
+                <td>@item.Category?.Name</td>
+                <td>@item.PageCount oldal</td>
+                <td>@item.Price.ToString("N0") Ft</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Részletek</a>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <form asp-controller="Shop" asp-action="AddToCart" method="post" style="display:inline;">
+                            <input type="hidden" name="ebookId" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Kosárba</button>
+                        </form>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Szerkesztés</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Törlés</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

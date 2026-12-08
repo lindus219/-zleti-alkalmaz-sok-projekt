@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Uzleti_alkalmazas_projekt.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Kosaram";
+    decimal total = Model.Sum(item => item.Ebook?.Price ?? 0);
+}
+
+<h2>Kosaram</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>A kosarad jelenleg üres.</p>
+    <a asp-controller="Ebooks" asp-action="Index" class="btn btn-primary">Vissza a könyvekhez</a>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Könyv címe</th>
+                <th>Szerző</th>
+                <th>Ár</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Ebook?.Title</td>
+                    <td>@item.Ebook?.Author</td>
+                    <td>@item.Ebook?.Price.ToString("N0") Ft</td>
+                    <td>
+                        <form asp-action="RemoveFromCart" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">Törlés</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-end">
+        <h4>Végösszeg: <strong>@total.ToString("N0") Ft</strong></h4>
+        <form asp-action="Checkout" method="post">
+            <button type="submit" class="btn btn-success btn-lg mt-2">Fizetés és vásárlás véglegesítése</button>
+        </form>
+    </div>
+}

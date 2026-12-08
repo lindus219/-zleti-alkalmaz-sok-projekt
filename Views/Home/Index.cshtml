@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Kezdőlap";
+}
+
+<div class="text-center py-4">
+    <h1 class="display-5 fw-bold mb-3">📚 Üdvözlünk az E-Könyvtárban!</h1>
+    <p class="lead text-muted mb-4">
+        Fedezd fel digitális kínálatunkat, vásárolj pár kattintással, és érd el megvásárolt e-könyveidet bármikor a saját könyvtáradból.
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <a asp-controller="Ebooks" asp-action="Index" class="btn btn-primary btn-lg px-4">
+            🔍 Kínálat böngészése
+        </a>
+        @if (User.Identity == null || !User.Identity.IsAuthenticated)
+        {
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-dark btn-lg px-4">
+                ✨ Regisztráció
+            </a>
+        }
+    </div>
+
+    <div class="row g-4 mt-2 text-start">
+        <div class="col-md-4">
+            <div class="card h-100 p-3 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">⚡ Azonnali hozzáférés</h5>
+                    <p class="card-text text-muted mb-0">
+                        A rendelés leadása után az e-könyvek rögtön bekerülnek a Saját könyvtáradba.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-3 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">🗂️ Átlátható kategóriák</h5>
+                    <p class="card-text text-muted mb-0">
+                        Sci-fi, fantasy, szakirodalom és sok más műfaj egy helyen, rendezetten.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-3 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">🛡️ Biztonságos fiók</h5>
+                    <p class="card-text text-muted mb-0">
+                        A rendszer figyeli, mely könyvek vannak már meg, így biztosan nem veszed meg kétszer ugyanazt.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

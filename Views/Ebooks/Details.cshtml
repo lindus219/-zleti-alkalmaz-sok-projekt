@@ -1,0 +1,47 @@
+﻿@model Uzleti_alkalmazas_projekt.Models.Ebook
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                <h2 class="card-title mb-1">@Model.Title</h2>
+                <h5 class="text-muted">@Model.Author</h5>
+            </div>
+            <span class="badge bg-primary fs-6">@Model.Category?.Name</span>
+        </div>
+
+        <hr />
+
+        <p class="fs-5 mt-3 mb-4">@Model.Description</p>
+
+        <div class="row mb-4">
+            <div class="col-sm-4">
+                <strong>📄 Oldalszám:</strong> @Model.PageCount oldal
+            </div>
+            <div class="col-sm-4">
+                <strong>💰 Ár:</strong> <span class="text-success fw-bold fs-5">@Model.Price.ToString("N0") Ft</span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <form asp-controller="Shop" asp-action="AddToCart" method="post">
+                    <input type="hidden" name="ebookId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-success">🛒 Kosárba teszem</button>
+                </form>
+            }
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">✏️ Szerkesztés</a>
+            }
+
+            <a asp-action="Index" class="btn btn-secondary">⬅️ Vissza a listához</a>
+        </div>
+    </div>
+</div>
